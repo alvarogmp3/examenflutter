@@ -1,122 +1,94 @@
-import 'package:flutter/material.dart';
+class Persona {
+  // Incluye valores por defecto
+  String nombre;
+  int edad;
+
+  //Constructor por defecto
+  Persona.defecto() : nombre = 'Desconocido', edad = 0;
+
+  //Constructor que pide nombre y edad por parámetros
+  Persona({required this.nombre, required this.edad});
+
+  //Constructor de fábrica
+  factory Persona.fabrica(String nombre, int edad) {
+    if (edad > 0) {
+      return Persona(nombre: nombre, edad: edad);
+    } else {
+      print("Error: debe ser mayor que 0. Se devuelve null.");
+      return Persona.defecto();
+    }
+  }
+
+  // Método que muestra información de Persona
+  void mostrarInfo() {
+    print("Nombre: $nombre, Edad: $edad");
+   }
+}
+
+class Empleado extends Persona {
+  String puesto;
+  double salario;
+
+  // Constructor que recibe nombre, edad, puesto y salario
+  Empleado({
+    required String nombre, 
+    required int edad, 
+    required this.puesto, 
+    required this.salario
+    }) : super(nombre: nombre, edad: edad) {
+      if (salario < 0) {
+        print("Error: El salario no puede ser negativo");
+      }
+    }
+  
+  // Método que muestra detalles de Empleado
+  void mostrarDetalles() {
+    print("Nombre: $nombre, Edad: $edad, Puesto: $puesto, Salario: $salario");
+   }
+  
+  // Método que en funcion del salario devuelve si es bajo, medio o alto
+   String tipoSalario() {
+    if (salario < 1200) {
+      return "bajo";
+    } else if (salario < 1700) {
+      return "medio";
+    } else {
+      return "alto";
+    }
+  }
+}
 
 void main() {
-  runApp(const MyApp());
-}
+  print("=== Prueba Persona ===");
+  var p1 = Persona(nombre: "Juan", edad: 25);
+  var p2 = Persona.defecto();
+  var p3 = Persona.fabrica("Ana", 30);
+  var p4 = Persona.fabrica("Carlos", -5);
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  p1.mostrarInfo();
+  p2.mostrarInfo();
+  p3.mostrarInfo();
+  p4.mostrarInfo();
 
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
-  }
-}
+  print("\n=== Prueba Empleado ===");
+  var emp1 = Empleado(nombre: "Lucía", edad: 29, puesto: "Programadora", salario: 2500);
+  emp1.mostrarDetalles();
+  print("Tipo de salario: ${emp1.tipoSalario()}");
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+  print("\n=== Lista de empleados ===");
+  List<Empleado> empleados = [
+    Empleado(nombre: "Marcos", edad: 22, puesto: "Diseñador", salario: 1100),
+    Empleado(nombre: "Jade", edad: 26, puesto: "Tester", salario: 1500),
+    Empleado(nombre: "Sandra", edad: 31, puesto: "Líder de proyecto", salario: 2000),
+    Empleado(nombre: "Dafne", edad: 28, puesto: "Desarrolladora", salario: 1700),
+    Empleado(nombre: "Álvaro", edad: 24, puesto: "Frontend Dev", salario: 1300),
+  ];
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
+  for (var e in empleados) {
+    e.mostrarDetalles();
+    print("Tipo de salario: ${e.tipoSalario()}\n");
   }
 
-  @override
-  Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
-    );
-  }
+  print("=== Método sobrescrito mostrarInfo() ===");
+  emp1.mostrarInfo();
 }
